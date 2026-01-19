@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>User Dashboard — Clone X</title>
+<link rel="stylesheet" href="style.css"/>
+</head><body>
+
+<header class="nav">
+  <div class="container inner">
+    <a class="brand" href="index.html">
+      <img src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="logo"/>
+      <span>Clone X</span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="source.html">Source Code</a>
+      <a href="courses.html">Courses</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html">Cart</a>
+      <a href="ai.html">Clone AI</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn ghost" href="login.html">Login</a>
+      <a class="btn" href="admin-login.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+
+<section class="section"><div class="container">
+  <div class="flex" style="justify-content:space-between;align-items:center">
+    <h1>User Dashboard</h1>
+    <div class="flex">
+      <a class="btn ghost" href="courses.html">Courses</a>
+      <a class="btn ghost" href="wishlist.html">Wishlist</a>
+      <a class="btn ghost" href="cart.html">Cart</a>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Welcome, <span id="uname"></span> 👋</h3>
+      <p>Keep learning. Your next clone awaits!</p>
+      <a class="btn" href="portfolio.html">Project Olanrewaju</a>
+    </article>
+    <article class="card">
+      <h3>Quick Links</h3>
+      <div class="flex"><a class="btn secondary" href="courses.html">Browse Courses</a><a class="btn secondary" href="source.html">Source Code</a></div>
+    </article>
+  </div>
+</div></section>
+
+
+<footer class="footer">
+  <div class="container flex" style="justify-content:space-between;flex-wrap:wrap">
+    <p>© <span id="year"></span> Clone X — Project Olanrewaju</p>
+    <div class="flex">
+      <a class="badge" href="https://github.com">GitHub</a>
+      <a class="badge" href="portfolio.html">Portfolio</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<script src="app.js"></script>
+
+<script>
+(function(){
+  const u = localStorage.getItem('user');
+  if(!u){ location.href='login.html'; return; }
+  document.getElementById('uname').textContent = u;
+})();
+function logout(){ localStorage.removeItem('user'); location.href='login.html'; }
+</script>
+
+</body></html>

@@ -1,0 +1,1079 @@
+<!-- ABOUT.HTML -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Clone X</title>
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        section.partners .item {
+            margin: 15px;
+        }
+
+        section .partners {
+            background-color: blue;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .items {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        img {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #ffd700;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 3rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00ffff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .about-text h3 {
+            color: #333;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .about-text ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .about-text li {
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            height: 400px;
+            background-image: url(team.png);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .stats-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .team-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                padding: 1rem 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+        :root {
+            --primary-grey: #e5e7eb;
+            --primary-orange: #f97316;
+            --primary-purple: #7c3aed;
+            --secondary-amber: #fbbf24;
+            --dark-bg: #1a0b2e;
+            --darker-bg: #0f051a;
+            --card-bg: rgba(229, 231, 235, 0.03);
+            --border-color: rgba(229, 231, 235, 0.2);
+            --text-primary: #000;
+            --text-secondary: #a1a1aa;
+            --primary-cyan: #00ffff;
+            --primary-pink: #ff00ff;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            background: var(--darker-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Cyberpunk Background */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker-bg);
+            overflow: hidden;
+            z-index: -5;
+        }
+
+        /* Animated gradient background */
+        .cyber-gradient {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, rgba(249, 115, 22, 0.15) 0%, transparent 50%);
+            animation: gradientRotate 30s linear infinite;
+            filter: blur(40px);
+        }
+
+        @keyframes gradientRotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.15;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100vh;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--primary-cyan);
+            text-shadow: 0 0 5px var(--primary-cyan);
+            animation: matrixFall linear infinite;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            background: linear-gradient(to bottom, transparent 0%, var(--primary-cyan) 50%, transparent 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .matrix-column:nth-child(3n) {
+            color: var(--primary-pink);
+            text-shadow: 0 0 5px var(--primary-pink);
+            background: linear-gradient(to bottom, transparent 0%, var(--primary-pink) 50%, transparent 100%);
+        }
+
+        .matrix-column:nth-child(5n) {
+            color: var(--primary-purple);
+            text-shadow: 0 0 5px var(--primary-purple);
+            background: linear-gradient(to bottom, transparent 0%, var(--primary-purple) 50%, transparent 100%);
+        }
+
+        @keyframes matrixFall {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(200vh);
+            }
+        }
+
+        /* Animated grid overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        .grid-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 0, 255, 0.03) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 0, 255, 0.03) 2px, transparent 2px);
+            background-size: 100px 100px;
+            animation: gridMove 30s linear infinite reverse;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -3;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-cyan);
+            animation: float 20s infinite;
+            opacity: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .particle:nth-child(odd) {
+            background: var(--primary-pink);
+            box-shadow: 0 0 10px var(--primary-pink);
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: orbFloat 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -4;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-cyan);
+            top: 10%;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-pink);
+            bottom: 10%;
+            right: -200px;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: var(--primary-purple);
+            top: 50%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(100px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-50px, 100px) scale(0.9);
+            }
+        }
+
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .scanlines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 0%,
+                    rgba(0, 255, 255, 0.03) 50%,
+                    transparent 100%);
+            background-size: 100% 4px;
+            animation: scanline 8s linear infinite;
+        }
+
+        .scanlines::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            pointer-events: none;
+        }
+
+        /* Noise texture overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px),
+                repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(0, 255, 255, 0.02) 2px, rgba(0, 255, 255, 0.02) 4px);
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        /* Data streams */
+        .data-streams {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        .data-stream {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+            opacity: 0;
+            animation: dataFlow 3s ease-in-out infinite;
+        }
+
+        .data-stream:nth-child(odd) {
+            background: linear-gradient(90deg, transparent, var(--primary-pink), transparent);
+            animation-duration: 4s;
+        }
+
+        @keyframes dataFlow {
+            0% {
+                width: 0;
+                opacity: 0;
+                transform: translateX(0);
+            }
+
+            50% {
+                width: 300px;
+                opacity: 0.8;
+            }
+
+            100% {
+                width: 0;
+                opacity: 0;
+                transform: translateX(100vw);
+            }
+        }
+
+        /* Performance optimization for mobile */
+        @media (max-width: 768px) {
+            .matrix-rain {
+                display: none;
+            }
+
+            .particles {
+                opacity: 0.5;
+            }
+
+            .particle {
+                animation-duration: 30s !important;
+            }
+
+            .orb {
+                filter: blur(100px);
+                opacity: 0.3;
+            }
+
+            .scanlines::before {
+                animation: none;
+                transform: translateY(0);
+            }
+
+            .data-streams {
+                display: none;
+            }
+
+            .noise-overlay {
+                display: none;
+            }
+        }
+
+        /* Reduced motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+
+            .cyber-gradient,
+            .grid-lines,
+            .grid-glow,
+            .particle,
+            .orb,
+            .matrix-column,
+            .scanlines::before,
+            .data-stream {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Clone X</a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="Topic.html">PAY</a>
+                <a href="ai.html">Clone AI</a>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">?</button>
+        </div>
+    </header>
+    <div class="cyber-bg">
+        <div class="cyber-gradient"></div>
+        <div class="matrix-rain" id="matrixRain"></div>
+    </div>
+
+    <div class="particles" id="particlesContainer"></div>
+
+    <div class="data-streams" id="dataStreams"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="grid-overlay">
+        <div class="grid-lines"></div>
+        <div class="grid-glow"></div>
+    </div>
+
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">About Clone X</h1>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Empowering Developers Worldwide</h2>
+                    <p>Clone X is the premier platform for learning web development through practical, hands-on
+                        experience. We believe that the best way to learn coding is by building real projects that
+                        mirror the websites and applications you use every day.</p>
+
+                    <p>Our mission is to make web development accessible to everyone, regardless of their background or
+                        experience level. Through our comprehensive tutorials, interactive AI assistant, and supportive
+                        community, we've helped thousands of developers launch their careers.</p>
+
+                    <p>Founded by experienced developers who understand the challenges of learning to code, Clone X
+                        provides the structured learning path and practical experience needed to become a confident web
+                        developer.</p>
+
+                    <h3>What Makes Us Different</h3>
+                    <ul>
+                        <li>Project-based learning approach</li>
+                        <li>AI-powered assistance and guidance</li>
+                        <li>Real-world website cloning projects</li>
+                        <li>Community-driven support system</li>
+                        <li>Regular updates with latest technologies</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    Clone X Team
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Our Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <div class="stat-label">Students Taught</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">200+</span>
+                        <div class="stat-label">Clone Tutorials</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <div class="stat-label">AI Support</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Meet Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">OE</div>
+                        <div class="member-name> OLANREWAJU EMMANUEL</div>
+                        <div class=" member-role">Founder & CEO</div>
+                        <div class="member-bio">Full-stack developer with 10+ years experience. Passionate about making
+                            coding education accessible to everyone.</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">MJ</div>
+                        <div class="member-name">Maria Johnson</div>
+                        <div class="member-role">Lead Developer</div>
+                        <div class="member-bio">Frontend specialist and UI/UX expert. Creates beautiful, functional
+                            tutorials that students love.</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">DL</div>
+                        <div class="member-name">David Lee</div>
+                        <div class="member-role">AI Engineer</div>
+                        <div class="member-bio">Machine learning expert who built our intelligent tutoring system and AI
+                            assistant.</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">OT</div>
+                        <div class="member-name">OLANREWAJU TOLU</div>
+                        <div class="member-role">Content Creator</div>
+                        <div class="member-bio">Educational content specialist who ensures our tutorials are clear,
+                            engaging, and effective.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <section class="partners">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="client-01.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        //Generate Matrix Rain Effect
+        function generateMatrixRain() {
+            const matrixRain = document.getElementById('matrixRain');
+            const characters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマ457モヤユヨラリルレロワヲン';
+            const columns = Math.floor(window.innerWidth / 20);
+
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = `${i * 20}px`;
+                column.style.animationDuration = `${Math.random() * 5 + 10}s`;
+                column.style.animationDelay = `${Math.random() * 5}s`;
+
+                // Generate random characters for the column
+                let text = '';
+                const charCount = Math.floor(Math.random() * 20 + 10);
+                for (let j = 0; j < charCount; j++) {
+                    text += characters[Math.floor(Math.random() * characters.length)] + ' ';
+                }
+                column.textContent = text;
+
+                matrixRain.appendChild(column);
+            }
+        }
+
+        // Generate Floating Particles
+        function generateParticles() {
+            const particlesContainer = document.getElementById('particlesContainer');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 20}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Generate Data Streams
+        function generateDataStreams() {
+            const dataStreams = document.getElementById('dataStreams');
+            const streamCount = 10;
+
+            for (let i = 0; i < streamCount; i++) {
+                const stream = document.createElement('div');
+                stream.className = 'data-stream';
+                stream.style.top = `${Math.random() * 100}%`;
+                stream.style.left = `-300px`;
+                stream.style.animationDelay = `${Math.random() * 5}s`;
+                stream.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+
+                dataStreams.appendChild(stream);
+            }
+        }
+
+        // Initialize background effects
+        generateMatrixRain();
+        generateParticles();
+        generateDataStreams();
+
+        // Regenerate matrix rain on window resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const matrixRain = document.getElementById('matrixRain');
+                matrixRain.innerHTML = '';
+                generateMatrixRain();
+            }, 250);
+        });
+
+        // Interactive mouse glow effect (throttled for performance)
+        let mouseTimer;
+        document.addEventListener('mousemove', (e) => {
+            if (!mouseTimer) {
+                mouseTimer = setTimeout(() => {
+                    const mouseX = e.clientX;
+                    const mouseY = e.clientY;
+
+                    // Move orbs slightly based on mouse position
+                    const orbs = document.querySelectorAll('.orb');
+                    orbs.forEach((orb, index) => {
+                        const speed = (index + 1) * 0.02;
+                        const x = (mouseX - window.innerWidth / 2) * speed;
+                        const y = (mouseY - window.innerHeight / 2) * speed;
+                        orb.style.transform = `translate(${x}px, ${y}px)`;
+                    });
+
+                    // Make nearby particles glow brighter (desktop only)
+                    if (window.innerWidth > 768) {
+                        const particles = document.querySelectorAll('.particle');
+                        particles.forEach(particle => {
+                            const rect = particle.getBoundingClientRect();
+                            const particleX = rect.left + rect.width / 2;
+                            const particleY = rect.top + rect.height / 2;
+                            const distance = Math.sqrt(Math.pow(mouseX - particleX, 2) + Math.pow(mouseY - particleY, 2));
+
+                            if (distance < 150) {
+                                const brightness = 1 - (distance / 150);
+                                particle.style.boxShadow = `0 0 ${20 + brightness * 30}px rgba(0, 255, 255, ${0.5 + brightness * 0.5})`;
+                                particle.style.transform = `scale(${1 + brightness * 0.5})`;
+                            } else {
+                                particle.style.boxShadow = '';
+                                particle.style.transform = '';
+                            }
+                        });
+                    }
+
+                    mouseTimer = null;
+                }, 16); // ~60fps
+            }
+        });
+
+        // Add a glow that follows the cursor (desktop only)
+        if (window.innerWidth > 768) {
+            const cursorGlow = document.createElement('div');
+            cursorGlow.style.cssText = `
+                position: fixed;
+                width: 400px;
+                height: 400px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+                pointer-events: none;
+                z-index: 9999;
+                transform: translate(-50%, -50%);
+                transition: opacity 0.3s ease;
+                opacity: 0;
+            `;
+            document.body.appendChild(cursorGlow);
+
+            document.addEventListener('mousemove', (e) => {
+                cursorGlow.style.left = e.clientX + 'px';
+                cursorGlow.style.top = e.clientY + 'px';
+                cursorGlow.style.opacity = '1';
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursorGlow.style.opacity = '0';
+            });
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // Only prevent default and scroll if href is more than just '#'
+                if (href && href.length > 1) {
+                    e.preventDefault();
+                    if (href === '#top') {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                }
+            });
+        });
+
+        // Random cyber text effects
+        const cyberTexts = ['CONNECTING...', 'NEURAL LINK ESTABLISHED', 'QUANTUM SYNC ACTIVE', 'REALITY MATRIX LOADED'];
+
+        setInterval(() => {
+            const randomText = cyberTexts[Math.floor(Math.random() * cyberTexts.length)];
+            const tempElement = document.createElement('div');
+            tempElement.textContent = randomText;
+            tempElement.style.cssText = `
+                position: fixed;
+                top: ${Math.random() * 100}vh;
+                left: ${Math.random() * 100}vw;
+                color: var(--primary-cyan);
+                font-size: 0.8rem;
+                font-weight: 700;
+                z-index: 1000;
+                opacity: 0.7;
+                pointer-events: none;
+                animation: fadeOut 3s ease-out forwards;
+                text-shadow: 0 0 10px var(--primary-cyan);
+            `;
+            document.body.appendChild(tempElement);
+
+            setTimeout(() => {
+                document.body.removeChild(tempElement);
+            }, 3000);
+        }, 5000);
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 0.7; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+
+</html>
